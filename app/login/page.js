@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { GraduationCap, Lock, Mail, User, BookOpen } from "lucide-react";
+import { GraduationCap, User, BookOpen } from "lucide-react";
 import { useStore } from "@/lib/store";
 
 const field = {
@@ -17,8 +17,6 @@ export default function Login() {
   const router = useRouter();
   const [nama, setNama] = useState("");
   const [prodi, setProdi] = useState("");
-  const [email, setEmail] = useState("");
-  const [sandi, setSandi] = useState("");
   const [error, setError] = useState("");
 
   const masuk = (e) => {
@@ -58,23 +56,11 @@ export default function Login() {
           <input id="prodi" style={input} value={prodi} onChange={(e) => setProdi(e.target.value)} placeholder="Contoh: Sistem Informasi" />
         </div>
 
-        <label style={label} htmlFor="email">Email</label>
-        <div style={field}>
-          <Mail size={18} />
-          <input id="email" type="email" style={input} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" autoComplete="off" />
-        </div>
-
-        <label style={label} htmlFor="sandi">Kata sandi</label>
-        <div style={field}>
-          <Lock size={18} />
-          <input id="sandi" type="password" style={input} value={sandi} onChange={(e) => setSandi(e.target.value)} placeholder="Bebas, tidak diperiksa" autoComplete="off" />
-        </div>
-
         <button type="submit" className="btn btn-primary" style={{ marginTop: 22 }}>Masuk</button>
       </form>
 
       <p className="muted" style={{ textAlign: "center", marginTop: 16 }}>
-        Mode demo: tidak ada akun sungguhan. Email dan kata sandi tidak disimpan.
+        Mode demo: tidak ada akun sungguhan. Nama hanya disimpan di perangkat ini.
       </p>
     </main>
   );
