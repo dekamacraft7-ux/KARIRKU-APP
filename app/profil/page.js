@@ -2,7 +2,8 @@
 
 import { ChevronRight, FileText, Folder, GraduationCap, LogOut, Settings, Star, User } from "lucide-react";
 import { PROFIL } from "@/lib/data";
-import { useStore } from "@/lib/store";
+import { inisial, useStore } from "@/lib/store";
+import { useRouter } from "next/navigation";
 import { BottomNav, Tag } from "@/components/ui";
 
 const MENU = [
@@ -14,7 +15,9 @@ const MENU = [
 ];
 
 export default function Profil() {
-  const { setToast, resetDemo } = useStore();
+  const { setToast, resetDemo, user, logout } = useStore();
+  const router = useRouter();
+  const keluar = () => { logout(); router.replace("/login"); };
   const segera = () => setToast({ teks: "Menu ini belum tersedia di prototype", aksi: null, id: Date.now() });
 
   return (
@@ -27,10 +30,10 @@ export default function Profil() {
 
         <section className="card" style={{ marginTop: 16 }}>
           <div className="company" style={{ gap: 14 }}>
-            <span className="avatar">{PROFIL.inisial}</span>
+            <span className="avatar">{inisial(user)}</span>
             <div>
-              <h2 style={{ fontSize: 18 }}>{PROFIL.nama}</h2>
-              <p className="muted">{PROFIL.prodi}</p>
+              <h2 style={{ fontSize: 18 }}>{user?.nama}</h2>
+              <p className="muted">{user?.prodi}</p>
               <p className="muted">{PROFIL.info}</p>
             </div>
           </div>
@@ -65,7 +68,7 @@ export default function Profil() {
             Reset data demo
             <ChevronRight size={18} className="chev" />
           </button>
-          <button className="menu-row logout" onClick={segera}>
+          <button className="menu-row logout" onClick={keluar}>
             <span className="mi"><LogOut size={18} /></span>
             Keluar
           </button>
