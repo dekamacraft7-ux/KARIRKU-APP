@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { Bell, Briefcase, ChevronRight, Clock, GraduationCap, Laptop, Search } from "lucide-react";
-import { KATEGORI, LOWONGAN, PROFIL } from "@/lib/data";
+import { KATEGORI, LOWONGAN } from "@/lib/data";
+import { namaDepan, useStore } from "@/lib/store";
 import { BottomNav, JobCard } from "@/components/ui";
 
 const IKON = { cap: GraduationCap, brief: Briefcase, clock: Clock, laptop: Laptop };
 
 export default function Beranda() {
+  const { user } = useStore();
   const rekomendasi = LOWONGAN.filter((j) => j.rekomendasi);
   return (
     <>
@@ -20,7 +22,7 @@ export default function Beranda() {
           <button className="icon-btn" aria-label="Notifikasi"><Bell size={19} /></button>
         </div>
 
-        <p className="hello">Halo, {PROFIL.nama}!</p>
+        <p className="hello">Halo, {namaDepan(user)}!</p>
         <h1 className="hero">Temukan karier <span>impianmu</span></h1>
         <p className="sub">Lowongan kerja dan magang untuk mahasiswa, dalam satu aplikasi.</p>
 
